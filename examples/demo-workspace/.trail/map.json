@@ -1,0 +1,215 @@
+{
+  "schema": 1,
+  "id": "t-msuj74in-szfcg",
+  "title": "自动化回归测试",
+  "goal": "为内部工具链添加自动化回归测试",
+  "kind": "build",
+  "createdAt": "2026-08-15T15:29:05.949Z",
+  "updatedAt": "2026-08-15T15:29:08.012Z",
+  "startedAt": "2026-08-15T15:29:06.139Z",
+  "closedAt": "2026-08-15T15:29:08.012Z",
+  "milestones": [
+    {
+      "id": "m1",
+      "title": "需求与边界",
+      "purpose": "明确做什么、不做什么、如何验收",
+      "steps": [
+        {
+          "id": "m1-1",
+          "title": "澄清需求与验收标准",
+          "status": "done",
+          "depends": [],
+          "startedAt": "2026-08-15T15:29:06.139Z",
+          "finishedAt": "2026-08-15T15:29:06.761Z",
+          "dropReason": null
+        },
+        {
+          "id": "m1-2",
+          "title": "明确边界与约束",
+          "status": "done",
+          "depends": [
+            "m1-1"
+          ],
+          "startedAt": "2026-08-15T15:29:06.596Z",
+          "finishedAt": "2026-08-15T15:29:06.934Z",
+          "dropReason": null
+        }
+      ]
+    },
+    {
+      "id": "m2",
+      "title": "方案设计",
+      "purpose": "先定结构再动手",
+      "steps": [
+        {
+          "id": "m2-1",
+          "title": "确定整体方案与接口",
+          "status": "done",
+          "depends": [
+            "m1-2"
+          ],
+          "startedAt": null,
+          "finishedAt": "2026-08-15T15:29:07.063Z",
+          "dropReason": null
+        },
+        {
+          "id": "m2-2",
+          "title": "评估风险与备选",
+          "status": "done",
+          "depends": [
+            "m2-1"
+          ],
+          "startedAt": null,
+          "finishedAt": "2026-08-15T15:29:07.168Z",
+          "dropReason": null
+        }
+      ]
+    },
+    {
+      "id": "m3",
+      "title": "实现",
+      "purpose": "按设计落地，边写边自测",
+      "steps": [
+        {
+          "id": "m3-1",
+          "title": "搭建骨架",
+          "status": "done",
+          "depends": [
+            "m2-1"
+          ],
+          "startedAt": null,
+          "finishedAt": "2026-08-15T15:29:07.290Z",
+          "dropReason": null
+        },
+        {
+          "id": "m3-2",
+          "title": "填充核心功能",
+          "status": "done",
+          "depends": [
+            "m3-1"
+          ],
+          "startedAt": null,
+          "finishedAt": "2026-08-15T15:29:07.433Z",
+          "dropReason": null
+        },
+        {
+          "id": "m3-3",
+          "title": "自测与修正",
+          "status": "done",
+          "depends": [
+            "m3-2"
+          ],
+          "startedAt": null,
+          "finishedAt": "2026-08-15T15:29:07.556Z",
+          "dropReason": null
+        }
+      ]
+    },
+    {
+      "id": "m4",
+      "title": "验证与收尾",
+      "purpose": "整体回归并沉淀过程",
+      "steps": [
+        {
+          "id": "m4-1",
+          "title": "整体回归",
+          "status": "done",
+          "depends": [
+            "m3-3"
+          ],
+          "startedAt": null,
+          "finishedAt": "2026-08-15T15:29:07.681Z",
+          "dropReason": null
+        },
+        {
+          "id": "m4-2",
+          "title": "复盘与交付",
+          "status": "cancelled",
+          "depends": [
+            "m4-1"
+          ],
+          "startedAt": null,
+          "finishedAt": null,
+          "dropReason": "复盘由人工完成"
+        }
+      ]
+    }
+  ],
+  "events": [
+    {
+      "ts": "2026-08-15T15:29:05.949Z",
+      "type": "created",
+      "detail": "计划创建"
+    },
+    {
+      "ts": "2026-08-15T15:29:06.139Z",
+      "type": "started",
+      "detail": "m1-1"
+    },
+    {
+      "ts": "2026-08-15T15:29:06.332Z",
+      "type": "dropped",
+      "detail": "复盘由人工完成"
+    },
+    {
+      "ts": "2026-08-15T15:29:06.596Z",
+      "type": "started",
+      "detail": "m1-2"
+    },
+    {
+      "ts": "2026-08-15T15:29:06.761Z",
+      "type": "finished",
+      "detail": "m1-1"
+    },
+    {
+      "ts": "2026-08-15T15:29:06.934Z",
+      "type": "finished",
+      "detail": "m1-2"
+    },
+    {
+      "ts": "2026-08-15T15:29:07.063Z",
+      "type": "finished",
+      "detail": "m2-1"
+    },
+    {
+      "ts": "2026-08-15T15:29:07.168Z",
+      "type": "finished",
+      "detail": "m2-2"
+    },
+    {
+      "ts": "2026-08-15T15:29:07.290Z",
+      "type": "finished",
+      "detail": "m3-1"
+    },
+    {
+      "ts": "2026-08-15T15:29:07.433Z",
+      "type": "finished",
+      "detail": "m3-2"
+    },
+    {
+      "ts": "2026-08-15T15:29:07.556Z",
+      "type": "finished",
+      "detail": "m3-3"
+    },
+    {
+      "ts": "2026-08-15T15:29:07.681Z",
+      "type": "finished",
+      "detail": "m4-1"
+    },
+    {
+      "ts": "2026-08-15T15:29:07.795Z",
+      "type": "noted",
+      "detail": "发现 CI 上 Windows 分支不稳定，先固定 Node 24"
+    },
+    {
+      "ts": "2026-08-15T15:29:07.904Z",
+      "type": "journaled",
+      "detail": "回归脚本完成，本地 42 例全过"
+    },
+    {
+      "ts": "2026-08-15T15:29:08.012Z",
+      "type": "closed",
+      "detail": "计划归档"
+    }
+  ]
+}

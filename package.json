@@ -1,0 +1,50 @@
+{
+  "name": "dsh-plugin-trailmap",
+  "version": "0.1.0",
+  "description": "磁盘持久化的执行规划插件：以 .trail 目录承载里程碑/步骤状态机、依赖标注、审计事件与复盘纪要，提供 dsh 工具、CLI 与技能三种接口",
+  "type": "module",
+  "main": "adapter/index.js",
+  "exports": {
+    ".": "./adapter/index.js",
+    "./adapter": "./adapter/index.js",
+    "./core": "./lib/index.js",
+    "./package.json": "./package.json"
+  },
+  "bin": {
+    "trail": "bin/trail.js"
+  },
+  "files": [
+    "adapter",
+    "lib",
+    "bin",
+    "skill",
+    "scripts",
+    "docs",
+    "examples",
+    "cordis.patch.yml",
+    "README.md",
+    "LICENSE"
+  ],
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "test": "node --test"
+  },
+  "dependencies": {
+    "@deepseek-ai/cordis": "^4.0.1",
+    "@deepseek-ai/dsh-tools": "^0.0.1-rc.1"
+  },
+  "dsh": {
+    "bundle": {
+      "patch": "./cordis.patch.yml"
+    }
+  },
+  "license": "MIT",
+  "directories": {
+    "lib": "lib",
+    "test": "test"
+  },
+  "keywords": [],
+  "author": ""
+}

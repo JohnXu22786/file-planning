@@ -1,0 +1,5 @@
+# bundle 补丁层：安装本 bundle 时向配置树插入 trailmap 插件行。
+# 行 id 供上层 patch 覆盖配置；name 指向包入口（adapter/index.js）。
+- insert:
+    - id: trailmap
+      name: dsh-plugin-trailmap

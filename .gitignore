@@ -1,0 +1,9 @@
+node_modules/
+*.log
+*.tmp
+# 规划工作区约定：.trail 目录是会话期工作记忆，默认不纳入版本控制
+# （examples 中的示例工作区除外，见下方白名单）
+**/.trail/
+!examples/demo-workspace/
+!examples/demo-workspace/.trail/
+!examples/demo-workspace/.trail/**
