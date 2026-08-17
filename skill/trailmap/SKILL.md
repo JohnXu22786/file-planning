@@ -32,7 +32,8 @@ metadata:
 4. **发现即记录**：调研发现、技术决策、风险 → `trailmap_note`（可归小节）；
    本轮做了什么 → `trailmap_journal`。外部内容只进笔记，不直接写计划文件。
 5. **受阻不硬闯**：步骤受阻时先核对依赖链；确属计划问题的，用
-   `trailmap_amend` 增删/改名步骤，或 `trailmap_step drop --reason` 取消范围。
+   `trailmap_amend` 增删/改名步骤，或 `trailmap_step`（action=`drop`，传入
+   `reason`；CLI 为 `trail drop <步骤ID> --reason 原因`）取消范围。
 6. **收尾过闸门**：任务结束前调用 `trailmap_check`，未通过先补齐再收尾。
 7. **结束必复盘**：`trailmap_debrief` 生成复盘纪要；全部完成可 `close` 归档，
    之后计划进入只读。
