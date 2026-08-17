@@ -21,14 +21,17 @@
 ## 快速开始（CLI，零依赖）
 
 ```sh
-node bin/trail.js init "为工具链添加回归测试" --kind build
+node bin/trail.js init "为工具链添加回归测试" --kind blank
 node bin/trail.js status
 node bin/trail.js start m1-1
 # ……执行工作……
 node bin/trail.js finish m1-1
-node bin/trail.js check        # 收尾闸门
+node bin/trail.js check        # 收尾闸门（步骤闭合后通过）
 node bin/trail.js debrief --close   # 复盘 + 归档
 ```
+
+（`--kind blank` 只有一个步骤，便于把建轨迹→推进→收尾全流程跑通；`--kind build`
+会生成完整里程碑骨架，见命令速查与 docs/format.md。）
 
 （或 `npm link` 后直接使用 `trail` 命令；`TRAILMAP_DIR` 环境变量指定工作区，
 缺省为当前目录。）

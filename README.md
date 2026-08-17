@@ -15,14 +15,17 @@ A disk-persisted execution-planning plugin: it stores the **plan, execution stat
 ## Quick start (CLI, zero dependencies)
 
 ```sh
-node bin/trail.js init "Add regression tests to the toolchain" --kind build
+node bin/trail.js init "Add regression tests to the toolchain" --kind blank
 node bin/trail.js status
 node bin/trail.js start m1-1
 # …do the work…
 node bin/trail.js finish m1-1
-node bin/trail.js check        # completion gate
+node bin/trail.js check        # completion gate (passes once the step is closed)
 node bin/trail.js debrief --close   # debrief + archive
 ```
+
+(`--kind blank` keeps a single step so the whole loop runs end to end; `--kind build`
+generates the full milestone skeleton — see the command reference and docs/format.md.)
 
 (Or `npm link` and use the `trail` command directly; the `TRAILMAP_DIR` environment variable selects the workspace, defaulting to the current directory.)
 
