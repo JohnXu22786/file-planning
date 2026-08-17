@@ -18,6 +18,7 @@ import {
   opRender,
 } from '../lib/ops.js'
 import { PLAN_FILE, PLAN_VIEW, NOTES_FILE, JOURNAL_FILE, DEBRIEF_FILE } from '../lib/constants.js'
+import { readActive } from '../lib/store.js'
 import { TrailError } from '../lib/errors.js'
 
 const NOW = new Date('2026-08-15T08:00:00.000Z')
@@ -149,6 +150,26 @@ test('opInit：非法别名被拒；根计划新建后清理失效的活动指�
   fs.rmSync(path.join(ws, '.trail', 'plans', 'ghost'), { recursive: true, force: true })
   opInit({ workspace: ws, goal: '根', title: '根', kind: 'blank', now: NOW })
   assert.equal(opStatus({ workspace: ws }).title, '根')
+})
+
+test('opStatus/opStep：.active 指针失效（指向已删计划/内容非法）时回退根计划并清理指针', (t) => {
+  const ws = tmpWs(t)
+  opInit({ workspace: ws, goal: '根', title: '根', kind: 'blank', now: NOW })
+  opInit({ workspace: ws, goal: '子', title: '子', kind: 'blank', name: 'sub', now: NOW })
+  // 删除 scoped 计划目录，留下失效指针
+  fs.rmSync(path.join(ws, '.trail', 'plans', 'sub'), { recursive: true, force: true })
+  // 指针失效时查询回退根计划，而不是报“还没有计划”
+  const st = opStatus({ workspace: ws })
+  assert.equal(st.title, '根')
+  // 步骤操作同样可用
+  assert.doesNotThrow(() => opStep({ workspace: ws, stepId: 'm1-1', action: 'start', now: NOW }))
+  // 指针已被清理
+  assert.equal(readActive(ws), null)
+  // 指针内容非法（含路径分隔符）也不崩溃，同样回退根计划
+  fs.writeFileSync(path.join(ws, '.trail', '.active'), 'a/b\n', 'utf8')
+  const st2 = opStatus({ workspace: ws })
+  assert.equal(st2.title, '根')
+  assert.equal(readActive(ws), null)
 })
 
 test('opStatus/opStep：结构损坏的 map.json（合法 JSON 缺字段）报 CORRUPT_PLAN 而非崩溃', (t) => {
