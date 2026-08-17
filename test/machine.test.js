@@ -350,6 +350,19 @@ test('checkCompletion：零里程碑计划不通过', () => {
   assert.ok(c.reasons.some((r) => /没有任何里程碑/.test(r)))
 })
 
+test('checkCompletion：重复里程碑 id 阻止通过（与 validatePlan 一致）', () => {
+  // 全部闭合的情况下重复里程碑 id 仍拒绝放行
+  let p = basePlan()
+  p = transition(p, 'm1-1', 'finish', { now: NOW })
+  p = transition(p, 'm1-2', 'finish', { now: NOW })
+  p = transition(p, 'm2-1', 'finish', { now: NOW })
+  p = transition(p, 'm2-2', 'finish', { now: NOW })
+  p.milestones[1].id = p.milestones[0].id
+  const c = checkCompletion(p)
+  assert.equal(c.ok, false)
+  assert.ok(c.reasons.some((r) => /里程碑 id 重复/.test(r)))
+})
+
 test('validatePlan/checkCompletion：对缺字段与 null 条目健壮（不抛 TypeError）', () => {
   // 缺 steps 字段（机器层直接调用也不崩）
   const noSteps = { schema: 1, title: 'x', goal: 'y', kind: 'blank', milestones: [{ id: 'm1', title: 'M' }] }
